@@ -1,0 +1,6 @@
+{
+  "name": "دکتر آب",
+  "description": "مشاور سلامت آب خانواده - تحلیل کیفیت آب آشامیدنی و مدیریت فیلترهای تصفیه آب",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
