@@ -26,8 +26,9 @@ import com.example.data.entity.WaterAnalysisEntity
 import com.example.ui.components.MetricBadge
 import com.example.ui.components.RTLTopBar
 import com.example.ui.components.SimpleM3Card
+import com.example.util.JalaliCalendar
+import com.example.util.toPersianDigits
 import com.example.viewmodel.WaterViewModel
-import java.text.SimpleDateFormat
 import java.util.*
 
 @Composable
@@ -257,7 +258,7 @@ fun WaterAnalysisScreen(
                 }
             } else {
                 items(analyses, key = { it.id }) { item ->
-                    val dateFormatted = SimpleDateFormat("yyyy/MM/dd HH:mm", Locale.US).format(Date(item.timestamp))
+                    val dateFormatted = JalaliCalendar.format(item.timestamp, includeTime = true)
                     val isExpanded = expandedAnalysisId == item.id
 
                     Surface(

@@ -24,8 +24,9 @@ import com.example.data.entity.ROCalculationEntity
 import com.example.ui.components.MetricBadge
 import com.example.ui.components.RTLTopBar
 import com.example.ui.components.SimpleM3Card
+import com.example.util.JalaliCalendar
+import com.example.util.toPersianDigits
 import com.example.viewmodel.WaterViewModel
-import java.text.SimpleDateFormat
 import java.util.*
 
 @Composable
@@ -290,7 +291,7 @@ fun ROCalculatorScreen(
                 }
             } else {
                 items(calculations, key = { it.id }) { item ->
-                    val dateFormatted = SimpleDateFormat("yyyy/MM/dd HH:mm", Locale.US).format(Date(item.timestamp))
+                    val dateFormatted = JalaliCalendar.format(item.timestamp, includeTime = true)
 
                     Surface(
                         shape = RoundedCornerShape(12.dp),
@@ -309,7 +310,7 @@ fun ROCalculatorScreen(
                                     fontWeight = FontWeight.Bold
                                 )
                                 Text(
-                                    text = "ورودی: ${item.feedTds} PPM | خروجی: ${item.productTds} PPM",
+                                    text = "ورودی: ${item.feedTds.toInt()} PPM | خروجی: ${item.productTds.toInt()} PPM".toPersianDigits(),
                                     fontSize = 11.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -320,7 +321,7 @@ fun ROCalculatorScreen(
                                 horizontalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
                                 Text(
-                                    text = "${item.rejectionPercentage.toInt()}% حذف",
+                                    text = "${item.rejectionPercentage.toInt()}٪ حذف".toPersianDigits(),
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.Black,
                                     color = MaterialTheme.colorScheme.primary

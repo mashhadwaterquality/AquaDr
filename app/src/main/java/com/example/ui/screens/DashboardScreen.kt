@@ -25,8 +25,9 @@ import androidx.compose.ui.unit.sp
 import com.example.data.entity.FilterEntity
 import com.example.ui.components.BannerCard
 import com.example.ui.components.SimpleM3Card
+import com.example.util.JalaliCalendar
+import com.example.util.toPersianDigits
 import com.example.viewmodel.WaterViewModel
-import java.text.SimpleDateFormat
 import java.util.*
 
 @Composable
@@ -45,7 +46,7 @@ fun DashboardScreen(
     val score = latestAnalysis?.score ?: 100
     val status = latestAnalysis?.status ?: "سالم (تستی نشده)"
     val lastDateStr = latestAnalysis?.timestamp?.let {
-        SimpleDateFormat("yyyy/MM/dd", Locale.US).format(Date(it))
+        JalaliCalendar.format(it, includeTime = false)
     } ?: "بدون پیشینه"
 
     // Dynamic Filter condition logic
@@ -95,66 +96,43 @@ fun DashboardScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(vertical = 4.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                    horizontalArrangement = Arrangement.Start,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    // Brand Logo Container
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier
+                            .size(42.dp)
+                            .background(
+                                color = MaterialTheme.colorScheme.tertiary, // Light Accent tint
+                                shape = RoundedCornerShape(12.dp)
+                            )
                     ) {
-                        // Brand Logo Container
-                        Box(
-                            contentAlignment = Alignment.Center,
-                            modifier = Modifier
-                                .size(42.dp)
-                                .background(
-                                    color = MaterialTheme.colorScheme.tertiary, // Light Accent tint
-                                    shape = RoundedCornerShape(12.dp)
-                                )
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.WaterDrop,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary, // Sleek Deep Blue
-                                modifier = Modifier.size(24.dp)
-                            )
-                        }
-                        
-                        Column {
-                            Text(
-                                text = "دکتر آب",
-                                fontSize = 20.sp,
-                                fontWeight = FontWeight.Black,
-                                color = MaterialTheme.colorScheme.onBackground
-                            )
-                            Text(
-                                text = "مشاور سلامت آب خانواده".uppercase(),
-                                fontSize = 10.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-                                letterSpacing = 0.5.sp
-                            )
-                        }
+                        Icon(
+                            imageVector = Icons.Default.WaterDrop,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary, // Sleek Deep Blue
+                            modifier = Modifier.size(24.dp)
+                        )
                     }
-
-                    // User Profile Button
-                    Surface(
-                        shape = RoundedCornerShape(20.dp),
-                        color = MaterialTheme.colorScheme.surface,
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f)),
-                        modifier = Modifier.size(40.dp)
-                    ) {
-                        Box(
-                            contentAlignment = Alignment.Center,
-                            modifier = Modifier.fillMaxSize()
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Person,
-                                contentDescription = "پروفایل کاربری",
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
+                    
+                    Spacer(modifier = Modifier.width(12.dp))
+                    
+                    Column {
+                        Text(
+                            text = "دکتر آب",
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.Black,
+                            color = MaterialTheme.colorScheme.onBackground
+                        )
+                        Text(
+                            text = "مشاور سلامت آب خانواده".uppercase(),
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                            letterSpacing = 0.5.sp
+                        )
                     }
                 }
             }

@@ -23,8 +23,9 @@ import com.example.data.entity.FilterEntity
 import com.example.data.entity.MaintenanceRecordEntity
 import com.example.ui.components.RTLTopBar
 import com.example.ui.components.SimpleM3Card
+import com.example.util.JalaliCalendar
+import com.example.util.toPersianDigits
 import com.example.viewmodel.WaterViewModel
-import java.text.SimpleDateFormat
 import java.util.*
 
 @Composable
@@ -120,7 +121,7 @@ fun PurifierScreen(
                         )
 
                         purifier?.installDate?.let { dateMs ->
-                            val sFmt = SimpleDateFormat("yyyy/MM/dd", Locale.US).format(Date(dateMs))
+                            val sFmt = JalaliCalendar.format(dateMs, includeTime = false)
                             Text(
                                 text = "تاریخ نصب کل دستگاه: $sFmt",
                                 fontSize = 11.sp,
@@ -181,7 +182,7 @@ fun PurifierScreen(
                         else -> Color(0xFF10B981) // Green
                     }
 
-                    val installDateFormatted = SimpleDateFormat("yyyy/MM/dd", Locale.US).format(Date(filter.installDate))
+                    val installDateFormatted = JalaliCalendar.format(filter.installDate, includeTime = false)
 
                     SimpleM3Card(
                         modifier = Modifier.testTag("filter_card_${filter.id}")
@@ -311,7 +312,7 @@ fun PurifierScreen(
                 }
             } else {
                 items(maintenanceRecords) { record ->
-                    val recordDate = SimpleDateFormat("yyyy/MM/dd HH:mm", Locale.US).format(Date(record.maintenanceDate))
+                    val recordDate = JalaliCalendar.format(record.maintenanceDate, includeTime = true)
                     Surface(
                         shape = RoundedCornerShape(12.dp),
                         tonalElevation = 1.dp,
